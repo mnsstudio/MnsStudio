@@ -149,3 +149,8 @@
  });
  setTimeout(function(){document.body.appendChild(b);requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('in')})})},1800);
 })();
+
+(function(){var m=null,v=null;function open(src){if(!m){m=document.createElement('div');m.className='vm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Lecteur vidéo');m.innerHTML='<button type="button" class="x" aria-label="Fermer">×</button><video controls playsinline></video>';document.body.appendChild(m);v=m.querySelector('video');m.querySelector('.x').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()})}v.src=src;m.classList.add('on');document.documentElement.classList.add('mo');var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function close(){if(!m)return;v.pause();v.removeAttribute('src');v.load();m.classList.remove('on');document.documentElement.classList.remove('mo')}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-video]');if(t)open(t.getAttribute('data-video'))});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.hasAttribute('data-video')){e.preventDefault();open(document.activeElement.getAttribute('data-video'))}})})();

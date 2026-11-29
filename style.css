@@ -362,3 +362,15 @@ html.mo .ck{display:none}
 .vp video{width:100%;height:100%;display:block;object-fit:cover}
 .vf .tx h2{margin:.4rem 0 1rem}
 @media(max-width:800px){.vf{grid-template-columns:1fr;gap:1.6rem}.vp{max-width:340px;margin:0 auto;width:100%}}
+
+.vf .tx{display:grid;gap:1.5rem;justify-items:start}
+.vrow .im.vid{cursor:pointer;aspect-ratio:4/5;max-width:440px;width:100%;justify-self:center}
+.vrow .im.vid img{filter:none;object-position:50% 40%}
+.pl{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(6,6,6,.55);border:1px solid rgba(243,239,232,.6);display:grid;place-items:center;backdrop-filter:blur(6px);transition:transform .3s,background .3s}
+.pl i{width:0;height:0;border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.vid:hover .pl,.vid:focus-visible .pl{transform:scale(1.08);background:var(--red);border-color:var(--red)}
+.pc{position:absolute;left:1rem;bottom:1rem;padding:.5rem .9rem;border-radius:999px;background:rgba(6,6,6,.65);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.vm{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:none;place-items:center;padding:1rem}
+.vm.on{display:grid}
+.vm video{max-height:88vh;max-width:92vw;border-radius:18px;background:#000}
+.vm .x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,239,232,.4);background:rgba(6,6,6,.6);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
