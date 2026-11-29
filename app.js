@@ -138,13 +138,13 @@
 })();
 /* Consentement cookies + Google Analytics 4 (chargé uniquement après acceptation) */
 (function(){
- var GA_ID='G-XXXXXXXXXX',K='mns_consent',TTL=1000*60*60*24*180,b=null;
+ var GA_ID='G-05EBYP1J9D',K='mns_consent',TTL=1000*60*60*24*180,b=null;
  function get(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&Date.now()-o.t<TTL)return o.v}catch(e){}return null}
  function set(v){try{localStorage.setItem(K,JSON.stringify({v:v,t:Date.now()}))}catch(e){}}
  function purge(){try{document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0){var h=location.hostname.split('.');for(var k=0;k<h.length-1;k++){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+h.slice(k).join('.')}document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}})}catch(e){}}
  var loaded=false;
  function load(){
-  if(loaded||!/^G-[A-Z0-9]{6,}$/.test(GA_ID)||GA_ID==='G-XXXXXXXXXX')return;loaded=true;
+  if(loaded||!/^G-[A-Z0-9]{6,}$/.test(GA_ID))return;loaded=true;
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
