@@ -356,3 +356,9 @@ html.mo .ck{display:none}
 .fld.dsc p{margin:0;border-left:2px solid var(--ink);padding-left:1.2rem;font-size:.95rem;line-height:1.6;color:var(--ink);opacity:.85}
 @media(max-width:700px){.fld.pr,.fld.dsc{grid-column:auto}}
 .fld.pr,.fld.dsc{align-self:start}
+
+.vf{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:3rem;align-items:center}
+.vp{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:9/16;max-height:78vh}
+.vp video{width:100%;height:100%;display:block;object-fit:cover}
+.vf .tx h2{margin:.4rem 0 1rem}
+@media(max-width:800px){.vf{grid-template-columns:1fr;gap:1.6rem}.vp{max-width:340px;margin:0 auto;width:100%}}
