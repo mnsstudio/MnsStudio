@@ -376,3 +376,12 @@ html.mo .ck{display:none}
 .vm .x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,239,232,.4);background:rgba(6,6,6,.6);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
 .vp video,.vm video{object-fit:contain;background:#000}
 .vp video:fullscreen,.vm video:fullscreen,.vp video:-webkit-full-screen,.vm video:-webkit-full-screen{width:100%;height:100%;object-fit:contain;background:#000;border-radius:0}
+
+.ckb{display:flex;gap:.6rem;flex:0 0 auto}
+.ck .ckb button{flex:1}
+.ck .ckb button[data-v=no]{background:transparent;border:1px solid var(--ink,#f3efe8);color:var(--ink,#f3efe8)}
+.ck .ckb button[data-v=no]:hover{background:rgba(243,239,232,.1)}
+@media(max-width:600px){.ck .ckb{width:100%}}
+.bot [data-ck]{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bot [data-ck]:hover{color:var(--red)}
+.lk{background:none;border:0;padding:0;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lk:hover{color:var(--red)}

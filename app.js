@@ -136,19 +136,33 @@
   }).finally(function(){btn.disabled=false;btn.textContent='Envoyer ma demande';show()});
  });
 })();
-/* Bandeau d'information confidentialité : aucun cookie sur le site, le bandeau sert à le dire clairement */
+/* Consentement cookies + Google Analytics 4 (chargé uniquement après acceptation) */
 (function(){
- var K='mns_info_ok',seen=false;
- try{seen=localStorage.getItem(K)==='1'}catch(e){}
- if(seen)return;
- var b=document.createElement('div');b.className='ck';b.setAttribute('role','region');b.setAttribute('aria-label','Information sur la confidentialité');
- b.innerHTML='<p><strong>Votre vie privée</strong>Ce site n’utilise aucun cookie ni outil de suivi. Seules les informations du formulaire de devis sont utilisées, avec votre accord. <a href="mentions-legales.html#cookies">En savoir plus</a></p><button type="button">Compris</button>';
- b.querySelector('button').addEventListener('click',function(){
-  try{localStorage.setItem(K,'1')}catch(e){}
-  b.classList.remove('in');setTimeout(function(){b.remove()},500);
- });
- setTimeout(function(){document.body.appendChild(b);requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('in')})})},1800);
-})();
+ var GA_ID='G-XXXXXXXXXX',K='mns_consent',TTL=1000*60*60*24*180,b=null;
+ function get(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&Date.now()-o.t<TTL)return o.v}catch(e){}return null}
+ function set(v){try{localStorage.setItem(K,JSON.stringify({v:v,t:Date.now()}))}catch(e){}}
+ function purge(){try{document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0){var h=location.hostname.split('.');for(var k=0;k<h.length-1;k++){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+h.slice(k).join('.')}document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}})}catch(e){}}
+ var loaded=false;
+ function load(){
+  if(loaded||!/^G-[A-Z0-9]{6,}$/.test(GA_ID)||GA_ID==='G-XXXXXXXXXX')return;loaded=true;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ }
+ function close(){if(!b)return;var x=b;b=null;x.classList.remove('in');setTimeout(function(){x.remove()},500)}
+ function choose(v){set(v);if(v==='yes')load();else{purge();if(loaded)window['ga-disable-'+GA_ID]=true}close()}
+ function show(delay){
+  if(b)return;
+  b=document.createElement('div');b.className='ck';b.setAttribute('role','dialog');b.setAttribute('aria-label','Choix sur les cookies');
+  b.innerHTML='<p><strong>Cookies et mesure d’audience</strong>Avec votre accord, j’utilise Google Analytics pour compter les visites et comprendre quelles pages sont lues. Aucune publicité, aucune donnée revendue. Vous pouvez changer d’avis à tout moment depuis le pied de page. <a href="mentions-legales.html#cookies">En savoir plus</a></p><div class="ckb"><button type="button" data-v="no">Tout refuser</button><button type="button" data-v="yes">Tout accepter</button></div>';
+  b.addEventListener('click',function(e){var t=e.target.closest('button[data-v]');if(t)choose(t.getAttribute('data-v'))});
+  setTimeout(function(){if(!b)return;document.body.appendChild(b);requestAnimationFrame(function(){requestAnimationFrame(function(){b&&b.classList.add('in')})})},delay)
+ }
+ var c=get();
+ if(c==='yes')load();else if(c===null)show(1800);
+ document.addEventListener('click',function(e){var t=e.target.closest('[data-ck]');if(t){e.preventDefault();show(0)}});
+})();;
 
 (function(){var m=null,v=null;function open(src){if(!m){m=document.createElement('div');m.className='vm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Lecteur vidéo');m.innerHTML='<button type="button" class="x" aria-label="Fermer">×</button><video controls playsinline></video>';document.body.appendChild(m);v=m.querySelector('video');m.querySelector('.x').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()})}v.src=src;m.classList.add('on');document.documentElement.classList.add('mo');var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function close(){if(!m)return;v.pause();v.removeAttribute('src');v.load();m.classList.remove('on');document.documentElement.classList.remove('mo')}
