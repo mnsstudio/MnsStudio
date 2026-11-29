@@ -143,7 +143,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reelbox .p span{color:#ddd}
 .vs{display:grid;gap:clamp(4rem,9vw,8rem)}
 .vrow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.4rem,7vw,6rem);align-items:center}
-.vrow:nth-child(even) .im{order:2}
+.vrow .tx{order:0}
 .vrow .im{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#111}
 .vrow .im img{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
 .vrow .tx{display:grid;gap:1.5rem;justify-items:start}
